@@ -56,7 +56,7 @@ pip install -r requirements.txt
 pytest tests/ -v
 ```
 
-Tests use an in-memory SQLite database — no PostgreSQL needed.
+Tests use an in-memory SQLite database - no PostgreSQL needed.
 
 ---
 
