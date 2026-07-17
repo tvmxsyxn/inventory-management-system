@@ -1,8 +1,3 @@
-"""
-Unit tests for the Inventory Management API.
-Uses an in-memory SQLite database — no Docker or PostgreSQL required.
-Run: pytest tests/ -v
-"""
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -38,7 +33,7 @@ def setup_db():
 client = TestClient(app)
 
 
-# ── helpers ───────────────────────────────────────────────────────────────────
+# ── helpers ──
 def make_category(name="Electronics"):
     return client.post("/categories/", json={"name": name}).json()
 
@@ -51,14 +46,14 @@ def make_product(**kwargs):
     return client.post("/products/", json=defaults).json()
 
 
-# ── health check ──────────────────────────────────────────────────────────────
+# ── health check ──
 def test_root():
     r = client.get("/")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
 
 
-# ── category tests ────────────────────────────────────────────────────────────
+# ── category tests ──
 def test_create_category():
     r = client.post("/categories/", json={"name": "Electronics", "description": "Gadgets"})
     assert r.status_code == 201
@@ -79,7 +74,7 @@ def test_delete_category():
     assert r2.status_code == 404
 
 
-# ── supplier tests ────────────────────────────────────────────────────────────
+# ── supplier tests ──
 def test_create_supplier():
     r = client.post("/suppliers/", json={"name": "TechDistrib", "contact_email": "td@example.com"})
     assert r.status_code == 201
@@ -96,7 +91,7 @@ def test_get_supplier_not_found():
     assert r.status_code == 404
 
 
-# ── product tests ─────────────────────────────────────────────────────────────
+# ── product tests ──
 def test_create_product():
     r = client.post("/products/", json={"name": "USB Hub", "sku": "ELEC-001", "price": 1490.0, "quantity": 20})
     assert r.status_code == 201
@@ -151,7 +146,7 @@ def test_get_product_not_found():
     assert r.status_code == 404
 
 
-# ── sales tests ───────────────────────────────────────────────────────────────
+# ── sales tests ───
 def test_create_sale():
     prod = make_product(quantity=10, price=100.0)
     r = client.post("/sales/", json={
