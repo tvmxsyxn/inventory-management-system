@@ -1,51 +1,105 @@
 # Inventory Management System
 
-Manufacturing Practice Project — Baikal School of BRICS, IRNITU  
-**Student:** Tumasyan Artem Yurikovich, AIb-24-1  
-**Supervisor:** Nazih Errahel  
-**Period:** 29.06.2026 – 25.07.2026
+A REST API for managing products, suppliers, categories, and sales for a small retail business.  
+Built with **Python · FastAPI · PostgreSQL · SQLAlchemy · Docker Compose**.
 
 ---
 
-## Topic
+## Features
 
-Design and Implementation of an Inventory Management System for a Small Retail Business (SD-04).
+- Product, supplier, and category management (full CRUD)
+- Sales recording with automatic stock reduction
+- Low-stock alerts — `is_low_stock` flag on every product
+- Search products by name or SKU
+- Filter by category, supplier, or low-stock status
+- Interactive API documentation via Swagger UI at `/docs`
+- Database seed script with sample data
+- 21 automated tests with pytest
 
-## Problem
+---
 
-Small retail shops struggle to track stock levels, supplier contacts, and sales without a proper system. Spreadsheets get messy, items run out without warning, and there is no easy way to search or filter inventory.
+## Quick Start (Docker Compose)
 
-## Planned Solution
-
-A REST API built with Python and FastAPI that will allow a shop owner to manage products, suppliers, categories, and sales records through a clean interface with automatic low-stock alerts.
-
-## Planned Tech Stack
-
-- Python 3.12 + FastAPI
-- PostgreSQL + SQLAlchemy
-- Docker + Docker Compose
-- pytest
-- Swagger / OpenAPI
-
-## Project Structure (planned)
-
-```
-inventory-app/
-├── app/
-│   ├── main.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── crud.py
-│   └── routers/
-├── tests/
-├── scripts/
-├── Dockerfile
-├── docker-compose.yml
-└── requirements.txt
+```bash
+git clone https://github.com/tvmxsyxn/inventory-management-system.git
+cd inventory-management-system
+docker compose up --build
 ```
 
-## Status
+Seed the database with sample data:
 
-Week 1 — project setup, topic approved, repository created.  
-Implementation in progress.
+```bash
+docker compose exec api python scripts/seed.py
+```
+
+Open Swagger UI: **http://localhost:8000/docs**
+
+---
+
+## Run Locally (without Docker)
+
+```bash
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Open: **http://localhost:8000/docs**
+
+---
+
+## Run Tests
+
+```bash
+pip install -r requirements.txt
+pytest tests/ -v
+```
+
+Tests use an in-memory SQLite database — no PostgreSQL needed.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/products/` | List products (search, filter, low-stock) |
+| POST | `/products/` | Create product |
+| GET | `/products/{id}` | Get product by ID |
+| PATCH | `/products/{id}` | Update product |
+| DELETE | `/products/{id}` | Delete product |
+| GET | `/suppliers/` | List suppliers |
+| POST | `/suppliers/` | Create supplier |
+| PATCH | `/suppliers/{id}` | Update supplier |
+| DELETE | `/suppliers/{id}` | Delete supplier |
+| GET | `/categories/` | List categories |
+| POST | `/categories/` | Create category |
+| DELETE | `/categories/{id}` | Delete category |
+| GET | `/sales/` | List sales (filter by product) |
+| POST | `/sales/` | Record a sale |
+| DELETE | `/sales/{id}` | Delete sale (restores stock) |
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Language | Python 3.12 |
+| Framework | FastAPI 0.115 |
+| Database | PostgreSQL 16 |
+| ORM | SQLAlchemy 2.0 |
+| Validation | Pydantic v2 |
+| Testing | pytest + httpx |
+| Deployment | Docker + Docker Compose |
+| API Docs | Swagger UI (built-in) |
+
+---
+
+## Practice Info
+
+**Student:** Tumasyan Artem Yurikovich, AIb-24-1  
+**Supervisor:** Nazih Errahel  
+**Period:** 29.06.2026 – 25.07.2026  
+**Institution:** Baikal School of BRICS, IRNITU
