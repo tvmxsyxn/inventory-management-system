@@ -9,7 +9,7 @@ Built with **Python · FastAPI · PostgreSQL · SQLAlchemy · Docker Compose**.
 
 - Product, supplier, and category management (full CRUD)
 - Sales recording with automatic stock reduction
-- Low-stock alerts — `is_low_stock` flag on every product
+- Low-stock alerts - `is_low_stock` flag on every product
 - Search products by name or SKU
 - Filter by category, supplier, or low-stock status
 - Interactive API documentation via Swagger UI at `/docs`
